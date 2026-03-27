@@ -1,0 +1,35 @@
+/**
+ * Enum representing possible grade values in the university system.
+ */
+public enum Grade {
+    A1(4.00), A2(3.50), B1(3.00), B2(2.50),
+    C1(2.00), C2(1.50), D1(1.00), D2(0.50), F3(0.00);
+
+    private final double numericValue;
+
+    Grade(double numericValue) {
+        this.numericValue = numericValue;
+    }
+
+    /**
+     * Gets the numeric value of the grade
+     * @return The numeric value
+     */
+    public double getNumericValue() {
+        return numericValue;
+    }
+
+    /**
+     * Converts a string to a Grade enum value
+     * @param gradeStr The grade string
+     * @return The corresponding Grade
+     * @throws InvalidGradeException If the string is not a valid grade
+     */
+    public static Grade fromString(String gradeStr) throws InvalidGradeException {
+        try {
+            return Grade.valueOf(gradeStr.toUpperCase());
+        } catch (IllegalArgumentException e) {
+            throw new InvalidGradeException("The grade " + gradeStr + " is not valid");
+        }
+    }
+}
